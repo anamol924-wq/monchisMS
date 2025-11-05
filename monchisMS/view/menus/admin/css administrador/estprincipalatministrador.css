@@ -1,0 +1,253 @@
+/* style.css (Dashboard Administrativo con la paleta de la web principal) */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'); /* Para los iconos */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f2eee9; /* Fondo muy claro (de la web principal) */
+    display: flex; /* Para organizar el sidebar y el contenido */
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura de la ventana */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #8d7c86; /* Color principal oscuro (Marrón de texto principal) */
+    color: white;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .logo {
+    text-align: center;
+    padding-bottom: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 5px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #e7e2da; /* Texto claro (similar al fondo footer/contacto) */
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li.active a {
+    background-color: #b19ca8; /* Un tono un poco más claro del marrón principal */
+    color: #fff;
+    border-left: 5px solid #b19ca8; /* Barra activa (Color del botón reservar) */
+}
+
+.sidebar ul li.active a {
+    font-weight: bold;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    background-color: #ffffff; /* Blanco limpio para el contenido */
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #d9d5e0; /* Color del encabezado de la web principal */
+    border-bottom: 1px solid #c0b9c9; /* Borde inferior suave */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header .dashboard-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #5a492d; /* Color principal oscuro */
+}
+
+.header .user-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header .user-actions a {
+    margin-left: 20px;
+    color: #555;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.header .user-actions a i {
+    margin-right: 5px;
+    font-size: 18px;
+}
+
+/* Dashboard Sections */
+.dashboard-sections {
+    padding: 0 30px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #5a492d; /* Título de sección (Marrón principal) */
+    margin-bottom: 15px;
+    margin-top: 30px;
+}
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas se envuelvan en la siguiente línea */
+    gap: 20px; /* Espacio entre las tarjetas */
+    margin-bottom: 30px; /* Espacio después del contenedor de tarjetas */
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    flex: 1; /* Permite que las tarjetas crezcan para ocupar el espacio */
+    min-width: 280px; /* Ancho mínimo para las tarjetas */
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #5a492d; /* Título de tarjeta (Marrón principal) */
+    margin-bottom: 15px;
+}
+
+/* Specific card styles for metrics */
+.metric-card {
+    text-align: center;
+}
+
+.metric-card .metric-value {
+    font-size: 48px;
+    font-weight: bold;
+    color: #8d7c86; /* Color principal de métricas (Color del botón reservar) */
+    margin-bottom: 10px;
+}
+
+.metric-card .metric-description {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Quick Actions Section */
+.quick-actions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.quick-action-button {
+    background-color: #8d7c86; /* Color principal del botón (Color del botón reservar) */
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    flex: 1; /* Permite que los botones crezcan */
+    min-width: 180px; /* Ancho mínimo para los botones */
+}
+
+.quick-action-button:hover {
+    background-color: #746772; /* Tono más oscuro al pasar el ratón */
+    transform: translateY(-2px); /* Pequeño efecto de elevación */
+}
+
+.quick-action-button i {
+    font-size: 30px;
+}
+
+/* Alerts and Notifications */
+.alerts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert-item {
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.alert-item i {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+.alert-item.info {
+    background-color: #e0f2f7; /* Azul claro (manteniendo un color estándar para "info") */
+    color: #0288d1; /* Azul oscuro */
+    border-left: 5px solid #0288d1;
+}
+
+.alert-item.warning {
+    background-color: #fff3e0; /* Naranja claro (manteniendo un color estándar para "warning") */
+    color: #f57c00; /* Naranja oscuro */
+    border-left: 5px solid #f57c00;
+}
+
+.alert-item.success {
+    background-color: #e8f5e9; /* Verde claro (manteniendo un color estándar para "success") */
+    color: #388e3c; /* Verde oscuro */
+    border-left: 5px solid #388e3c;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 14px;
+    margin-top: 40px;
+    border-top: 1px solid #e7e2da; /* Borde superior suave (Fondo de contacto/footer) */
+}
+
+.footer a {
+    color: #5a492d; /* Enlace (Marrón principal) */
+    text-decoration: none;
+}

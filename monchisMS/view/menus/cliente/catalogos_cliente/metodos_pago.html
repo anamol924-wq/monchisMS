@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Métodos de Pago</title>
+    <link rel="stylesheet" href="../css_cliente/estilos_base.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* Paleta de Colores Aplicada
+* Fondo Principal: #fce4ec (Rosa pastel suave)
+* Color de Texto/Base: #555
+* Rosa Pastel Principal: #f48fb1 (Rosa pastel intenso, para botones principales y acento)
+* Morado Pastel Secundario: #ba68c8 (Morado pastel vibrante, para elementos de navegación y acento)
+* Morado Oscuro/Hover: #ab47bc 
+* Borde/Líneas: #f8bbd0 (Borde rosa)
+*/
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fce4ec; /* Rosa pastel suave */
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header h1 {
+    font-size: 1.5em;
+    color: #ba68c8; /* Morado pastel vibrante */
+    margin: 0;
+}
+
+.volver-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #ba68c8; /* Morado pastel vibrante */
+    transition: color 0.2s;
+}
+
+.volver-btn:hover {
+    color: #ab47bc; /* Morado más oscuro */
+}
+
+.checkout-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(244, 143, 177, 0.2); /* Sombra con toque rosa */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.seccion {
+    flex: 1;
+    min-width: 300px;
+    padding: 15px;
+    border: 1px solid #f8bbd0; /* Borde rosa claro */
+    border-radius: 6px;
+    margin-bottom: 20px;
+    background-color: #fff; /* Asegura fondo blanco en secciones */
+}
+
+.seccion h2 {
+    font-size: 1.3em;
+    color: #f48fb1; /* Rosa pastel intenso */
+    border-bottom: 2px solid #f8bbd0; /* Borde rosa para el divisor */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Sección de Productos */
+#productos-seleccionados ul {
+    list-style: none;
+    padding: 0;
+}
+
+#productos-seleccionados li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #f8bbd0; /* Borde rosa más suave */
+    font-size: 0.95em;
+    color: #555;
+}
+
+#productos-seleccionados li:last-child {
+    border-bottom: none;
+}
+
+.total-compra {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #ba68c8; /* Morado pastel vibrante para el total */
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #f8bbd0; /* Borde rosa para el divisor del total */
+}
+
+/* Sección de Pago */
+.metodo-pago-opcion {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+    padding: 10px;
+    border: 1px solid #f3e5f5; /* Morado pastel claro para el borde de la opción */
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.metodo-pago-opcion:hover {
+    background-color: #f3e5f5; /* Morado pastel claro al pasar el ratón */
+}
+
+.metodo-pago-opcion input[type="radio"] {
+    margin-right: 10px;
+    display: none; 
+}
+
+/* Estilo para el radio button personalizado */
+.radio-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ba68c8; /* Morado pastel vibrante en reposo */
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+    transition: border-color 0.2s;
+}
+
+.radio-custom::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #f48fb1; /* Rosa pastel intenso (acento) */
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    border-radius: 50%;
+    display: none;
+}
+
+input[type="radio"]:checked + .radio-custom {
+    border-color: #f48fb1; /* Rosa pastel intenso al seleccionar */
+}
+
+input[type="radio"]:checked + .radio-custom::after {
+    display: block;
+}
+
+.metodo-pago-opcion i {
+    margin-right: 8px;
+    color: #ba68c8; /* Morado pastel vibrante para los iconos */
+    font-size: 1.2em;
+    min-width: 20px;
+    text-align: center;
+}
+
+.metodo-pago-opcion span {
+    font-weight: 600;
+    color: #555;
+}
+
+/* Sección de Envío/Datos de Contacto */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #f8bbd0; /* Borde rosa claro para inputs */
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #f48fb1; /* Rosa pastel intenso al enfocar */
+    outline: none;
+    box-shadow: 0 0 3px rgba(244, 143, 177, 0.5);
+}
+
+.comprar-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #f48fb1; /* Rosa pastel intenso (botón principal) */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.comprar-btn:hover {
+    background-color: #f06292; /* Rosa un poco más oscuro al pasar el ratón */
+}
+
+.error-message {
+    color: #ba68c8; /* Usamos un color pastel en lugar de rojo puro */
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: none;
+}
+
+/* Ajuste de columnas en pantallas grandes */
+@media (min-width: 768px) {
+    .checkout-container {
+        display: grid;
+        grid-template-areas:
+            "productos pago"
+            "envio pago"
+            "compra compra";
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    #productos-seleccionados { grid-area: productos; }
+    #metodos-pago { grid-area: pago; }
+    #datos-envio { grid-area: envio; }
+    #compra-final {
+        grid-area: compra;
+        border: none;
+        padding: 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <button class="volver-btn" onclick="window.location.href='../cliente.html'">
+            &#8592;
+        </button>
+        <header>
+            <h1>FINALIZAR COMPRA</h1>
+        </header>
+        <div></div> 
+    </div>
+
+    <main class="checkout-container">
+
+        <section class="seccion" id="productos-seleccionados">
+            <h2>📦 Resumen del Pedido</h2>
+            <ul id="lista-productos">
+                </ul>
+            <div class="total-compra">
+                Total a Pagar: $<span id="total-final">0</span>
+            </div>
+        </section>
+
+        <section class="seccion" id="datos-envio">
+            <h2>🏠 Datos de Envío y Contacto</h2>
+            <form id="form-envio">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo (*)</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej: Ana María Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección de Envío (*)</label>
+                    <input type="text" id="direccion" name="direccion" required placeholder="Ej: Calle 10 # 5-20, Apto 301">
+                </div>
+                <div class="form-group">
+                    <label for="ciudad">Ciudad (*)</label>
+                    <input type="text" id="ciudad" name="ciudad" required placeholder="Ej: Bogotá">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono de Contacto (*)</label>
+                    <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{7,10}" placeholder="Ej: 3001234567">
+                    <small>Formato: 7 a 10 dígitos (solo números)</small>
+                </div>
+            </form>
+        </section>
+        
+        <section class="seccion" id="metodos-pago">
+            <h2>💳 Método de Pago</h2>
+            <form id="form-pago">
+                
+                <label class="metodo-pago-opcion">
+                    <input type="radio" name="metodo-pago" value="nequi" required>
+                    <span class="radio-custom"></span>
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Nequi</span>
+                </label>
+                
+                <label class="metodo-pago-opcion">
+                    <input type="radio" name="metodo-pago" value="daviplata">
+                    <span class="radio-custom"></span>
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>DaviPlata</span>
+                </label>
+                
+                <label class="metodo-pago-opcion">
+                    <input type="radio" name="metodo-pago" value="tarjeta">
+                    <span class="radio-custom"></span>
+                    <i class="fas fa-credit-card"></i>
+                    <span>Tarjeta de Crédito/Débito</span>
+                </label>
+                
+                <label class="metodo-pago-opcion">
+                    <input type="radio" name="metodo-pago" value="efectivo">
+                    <span class="radio-custom"></span>
+                    <i class="fas fa-coins"></i>
+                    <span>Efectivo (Pago contra entrega)</span>
+                </label>
+                
+            </form>
+        </section>
+
+        <section id="compra-final">
+            <button class="comprar-btn" id="btn-finalizar-compra">
+                COMPRAR Y FINALIZAR PEDIDO
+            </button>
+            <p class="error-message" id="error-msg">Por favor, completa todos los campos requeridos y selecciona un método de pago.</p>
+        </section>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2024-2025 Salón de Belleza</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const listaProductos = document.getElementById('lista-productos');
+            const totalFinalSpan = document.getElementById('total-final');
+            const btnFinalizarCompra = document.getElementById('btn-finalizar-compra');
+            const formEnvio = document.getElementById('form-envio');
+            const formPago = document.getElementById('form-pago');
+            const errorMsg = document.getElementById('error-msg');
+            const volverBtn = document.querySelector('.volver-btn');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // 1. Cargar y mostrar productos del carrito
+            function cargarResumenPedido() {
+                listaProductos.innerHTML = '';
+                let total = 0;
+
+                if (cart.length === 0) {
+                    listaProductos.innerHTML = '<li>El carrito está vacío. Regresa al catálogo para agregar productos.</li>';
+                    totalFinalSpan.textContent = '0';
+                    btnFinalizarCompra.disabled = true;
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <span>${item.name}</span>
+                        <span>$${item.price.toLocaleString('es-CO')}</span>
+                    `;
+                    listaProductos.appendChild(li);
+                    total += item.price;
+                });
+
+                totalFinalSpan.textContent = total.toLocaleString('es-CO');
+                btnFinalizarCompra.disabled = false;
+            }
+
+            // 2. Manejar la finalización de la compra
+            btnFinalizarCompra.addEventListener('click', () => {
+                
+                const datosEnvioValidos = formEnvio.checkValidity();
+                const metodoPagoSeleccionado = formPago.querySelector('input[name="metodo-pago"]:checked');
+
+                // Validar si el carrito está vacío (aunque el botón debería estar deshabilitado)
+                if (cart.length === 0) {
+                    alert('El carrito está vacío. Agrega productos para continuar.');
+                    return;
+                }
+
+                if (datosEnvioValidos && metodoPagoSeleccionado) {
+                    // Recoger datos (opcional, para una simulación más completa)
+                    const nombre = document.getElementById('nombre').value;
+                    const direccion = document.getElementById('direccion').value;
+                    const telefono = document.getElementById('telefono').value;
+                    const metodoPago = metodoPagoSeleccionado.value;
+                    const totalPagar = totalFinalSpan.textContent;
+
+                    // Simulación de proceso de compra
+                    console.log('--- Resumen de la Compra ---');
+                    console.log('Productos:', cart);
+                    console.log('Total:', totalPagar);
+                    console.log('Método de Pago:', metodoPago.toUpperCase());
+                    console.log('Nombre:', nombre);
+                    console.log('Dirección:', direccion);
+                    console.log('Teléfono:', telefono);
+
+                    // 3. Simular la limpieza del carrito
+                    localStorage.removeItem('cart');
+                    
+                    // Alerta de éxito y redirección a la página de inicio
+                    alert(`¡Compra Exitosa! 🎉
+                    Tu pedido por $${totalPagar} será enviado a:
+                    Dirección: ${direccion}
+                    Teléfono: ${telefono}
+                    Método de Pago: ${metodoPago.toUpperCase()}
+                    
+                    Gracias por tu compra. Volviendo a la página de inicio...`);
+                    
+                    // Redireccionar a la página de inicio
+                    // Asumiendo que tu página de inicio es '../cliente.html' o similar
+                    window.location.href = '../cliente.html'; 
+                    
+                } else {
+                    // Mostrar mensaje de error si la validación falla
+                    errorMsg.style.display = 'block';
+                    setTimeout(() => {
+                        errorMsg.style.display = 'none';
+                    }, 5000);
+
+                    // Si la validación de HTML5 falla, los campos se resaltarán automáticamente.
+                }
+            });
+
+            // 4. Asegurar que los datos de envío sean válidos al interactuar
+            formEnvio.addEventListener('input', () => {
+                // Ocultar mensaje de error mientras el usuario interactúa
+                errorMsg.style.display = 'none';
+            });
+            formPago.addEventListener('change', () => {
+                // Ocultar mensaje de error mientras el usuario selecciona un pago
+                errorMsg.style.display = 'none';
+            });
+
+            // Inicializar la carga de productos al entrar a la página
+            cargarResumenPedido();
+        });
+    </script>
+</body>
+</html>

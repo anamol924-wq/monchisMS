@@ -1,0 +1,176 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fce4ec; /* Rosa pastel suave */
+    color: #555;
+}
+
+.header {
+    background-color: #fff;
+    color: #555;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #f8bbd0; /* Borde rosa */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Mantiene el espacio entre elementos, útil si hay más */
+    position: relative; /* Necesario para posicionar el botón de volver absolutamente */
+}
+
+.volver-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #ba68c8; /* Morado pastel vibrante */
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-right: 1rem;
+    /* Las siguientes dos reglas ya están en la segunda declaración de .volver-btn abajo.
+       Se recomienda eliminarlas de aquí para evitar duplicidad y mantener el código limpio.
+       Las dejaré en la segunda declaración que es donde tienen `position: absolute;`.
+    */
+    /* position: absolute; */ 
+    /* left: 2rem; */
+}
+
+/* Esta es la regla clave que centra el contenido del <header> anidado */
+.header header { 
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.header h1 {
+    text-align: center;
+    color: #ba68c8; /* Morado pastel vibrante */
+    margin: 0;
+}
+
+.header p { /* Estilo para el párrafo debajo del título */
+    text-align: center;
+    color: #888; /* Un tono de gris para la descripción */
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Esta es la declaración de .volver-btn que tiene el posicionamiento absoluto, ¡es la que se usa! */
+.volver-btn { 
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #ba68c8; /* Morado pastel vibrante */
+    cursor: pointer;
+    flex-shrink: 0; /* Evita que el botón se encoja */
+    position: absolute; /* Posicionamiento absoluto para que no afecte el centrado del título */
+    left: 2rem; /* Alineado con el padding del header */
+}
+
+.volver-btn:hover {
+    color: #ab47bc; /* Morado más oscuro al pasar el ratón */
+}
+
+.filters {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 0 2rem; /* Añade padding para alinear con el catálogo */
+}
+
+.filters button {
+    background-color: #f3e5f5; /* Morado pastel claro */
+    color: #ba68c8; /* Morado pastel vibrante */
+    border: 1px solid #e1bee7; /* Borde morado */
+    padding: 0.6rem 1.2rem;
+    margin: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.filters button:hover {
+    background-color: #e1bee7; /* Morado más intenso al pasar el ratón */
+    border-color: #ba68c8; /* Borde más oscuro al pasar el ratón */
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 0 2rem; /* Alinea con el padding del header y filtros */
+    max-width: 1200px; /* Ancho máximo para consistencia */
+    margin-left: auto; /* Centra la cuadrícula */
+    margin-right: auto; /* Centra la cuadrícula */
+}
+
+.producto {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #f3e5f5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 1.5rem; /* Espacio para el botón */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.producto:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(178, 130, 241, 0.4); /* Sombra consistente */
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid #f8bbd0; /* Borde rosa consistente */
+}
+
+.producto h3 {
+    margin: 1rem 0 0.5rem;
+    color: #9c27b0; /* Morado pastel */
+    font-weight: bold;
+}
+
+.producto p {
+    color: #555;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.producto .precio {
+    font-size: 1.1rem;
+    color: #f48fb1; /* Rosa pastel intenso */
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.boton-comprar {
+    background-color: #ba68c8; /* Morado pastel */
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.boton-comprar:hover {
+    background-color: #ab47bc; /* Morado más oscuro al pasar el ratón */
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #f3e5f5; /* Morado pastel claro para el footer */
+    color: #555;
+    border-top: 1px solid #e1bee7; /* Borde morado */
+    font-size: 0.8rem;
+    margin-top: 2rem; /* Espacio sobre el footer */
+}

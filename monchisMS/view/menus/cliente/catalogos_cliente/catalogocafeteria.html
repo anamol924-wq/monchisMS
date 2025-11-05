@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo cafeteria</title>
+    <link rel="stylesheet" href="../css_cliente/estcafeteria.css">
+</head>
+<body>
+    <div class="header">
+        <button class="volver-btn" onclick="window.location.href='../cliente.html'">
+            &#8592;
+        </button>
+        <header>
+            <h1>CATALOGO PLATILLOS</h1>
+            </header>
+    </div>
+    
+    <div class="filters">
+        <button onclick="filterItems('Todos')">Todo</button>
+        <button onclick="filterItems('Bebidas_Frias')">Bebidas Frías</button>
+        <button onclick="filterItems('Bebidas_Calientes')">Bebidas Calientes</button>
+        <button onclick="filterItems('Comida')">Comida</button>
+    </div>
+  <div class="catalogo menu-items">
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Fresas_crem-1.jpg" alt="Fresas con Crema">
+        <h3>Fresas crem</h3>
+        <p>delicias</p>
+        <p class="precio">5.000</p>
+        <button class="boton-comprar" onclick="addToCart('Fresas_Crem')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/postobon-1.jpg" alt="Postobon">
+        <h3>Postobon</h3>
+        <p>400ml</p>
+        <p class="precio">$2.500</p>
+        <button class="boton-comprar" onclick="addToCart('Postobon')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Papas_fritas-1.jpg" alt="Papas Fritas">
+        <h3>Papas fritas</h3>
+        <p>delicias</p>
+        <p class="precio">$6.000</p>
+        <button class="boton-comprar" onclick="addToCart('Papas_Fritas')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Calientes">
+        <img src="../img/Img_Cafeteria/Milo-1.png" alt="Milo">
+        <h3>Milo</h3>
+        <p>Algo para el frío</p>
+        <p class="precio">$3.000</p>
+        <button class="boton-comprar" onclick="addToCart('Milo')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Papitas_Criollas-1.jpg" alt="Papas Criollas">
+        <h3>Papas Criollas</h3>
+        <p>delicias</p>
+        <p class="precio">$8.000</p>
+        <button class="boton-comprar" onclick="addToCart('Papas_Criollas')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/Coca_Cola-2.jpg" alt="Coca Cola">
+        <h3>Coca Cola</h3>
+        <p>Gaseosa de 400ml</p>
+        <p class="precio">$3.000</p>
+        <button class="boton-comprar" onclick="addToCart('Coca_Cola')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Waffles_Frutas-1.jpg" alt="Waffles con Frutas" >
+        <h3>Waffles con frutas</h3>
+        <p>delicias</p>
+        <p class="precio">$15.000</p>
+        <button class="boton-comprar" onclick="addToCart('Waffles_Frutas')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Calientes">
+        <img src="../img/Img_Cafeteria/Tinto-1.jpg" alt="Tinto">
+        <h3>Tinto</h3>
+        <p>Algo para el frío</p>
+        <p class="precio">$1.000</p>
+        <button class="boton-comprar" onclick="addToCart('Tinto')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Sandwich_BBQ-1.jpg" alt="Sandwich BBQ" >
+        <h3>Sanwinch BBQ</h3>
+        <p>delicias</p>
+        <p class="precio">$17.000</p>
+        <button class="boton-comprar" onclick="addToCart('Sanwinch_BBQ')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/Jugos_Naturales-1.webp" alt="Jugos Naturales">
+        <h3>Jugos Naturales</h3>
+        <p>Mango, fresa, naranja, limonada, etc.</p>
+        <p class="precio">$6.000</p>
+        <button class="boton-comprar" onclick="addToCart('Jugos_Naturales')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Merengon_Fruit-1.jpg" alt="Merengón Fruit" >
+        <h3>Merengon Fruit</h3>
+        <p>delicias</p>
+        <p class="precio">$6.000</p>
+        <button class="boton-comprar" onclick="addToCart('Merengon_Fruit')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Calientes">
+        <img src="../img/Img_Cafeteria/Aromatica-1.jpg" alt="Aromática">
+        <h3>Aromatica</h3>
+        <p>Algo para el frío</p>
+        <p class="precio">$1.500</p>
+        <button class="boton-comprar" onclick="addToCart('Aromatica')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/Agua-1.webp" alt="Agua">
+        <h3>Agua</h3>
+        <p>400ml</p>
+        <p class="precio">$1.000</p>
+        <button class="boton-comprar" onclick="addToCart('Agua')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Fresas_Chocolate-1.jpg" alt="Fresas con Chocolate">
+        <h3>Fresas Chocolate</h3>
+        <p>delicias</p>
+        <p class="precio">$2.000</p>
+        <button class="boton-comprar" onclick="addToCart('Fresas_Chocolate')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/Cerveza-1" alt="Cerveza">
+        <h3>Cerveza</h3>
+        <p>Mayor de 18 años</p>
+        <p class="precio">$4.000</p>
+        <button class="boton-comprar" onclick="addToCart('Cerveza')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Calientes">
+        <img src="../img/Img_Cafeteria/Te_Chai-1.jpg" alt="Té Chai" >
+        <h3>Te chai</h3>
+        <p>Algo para el frío</p>
+        <p class="precio">$4.500</p>
+        <button class="boton-comprar" onclick="addToCart('Te_Chai')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Frias">
+        <img src="../img/Img_Cafeteria/Agua_Congas-1.jpg" alt="Agua con Gas">
+        <h3>Agua Gas</h3>
+        <p>de 400ml</p>
+        <p class="precio">$1.500</p>
+        <button class="boton-comprar" onclick="addToCart('Agua_Gas')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Sandwich_Atun-1.jpg" alt="Sandwich de Atún">
+        <h3>Sanwinch de atún</h3>
+        <p>delicias</p>
+        <p class="precio">$15.000</p>
+        <button class="boton-comprar" onclick="addToCart('Sanwinch_Atun')">Pedir</button>
+    </div>
+
+    <div class="producto Comida">
+        <img src="../img/Img_Cafeteria/Sandwich_Casual-1.jpg" alt="Sandwich Casual">
+        <h3>Sanwinch casual</h3>
+        <p>delicias</p>
+        <p class="precio">$10.000</p>
+        <button class="boton-comprar" onclick="addToCart('Sanwinch_Casual')">Pedir</button>
+    </div>
+
+    <div class="producto Bebidas_Calientes">
+        <img src="../img/Img_Cafeteria/Cafe_Leche-1.jpg" alt="Café con Leche">
+        <h3>Cafe con leche</h3>
+        <p>Algo para el frío</p>
+        <p class="precio">$1.500</p>
+        <button class="boton-comprar" onclick="addToCart('Cafe_Leche')">Pedir</button>
+    </div>
+
+</div>
+    
+    <script src="../java_cliente/cafeteria.js"></script>
+    
+</body>
+</html>

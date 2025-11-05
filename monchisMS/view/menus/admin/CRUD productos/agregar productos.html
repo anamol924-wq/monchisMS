@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Servicios y Productos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3e5f5;
+            color: #4a148c;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+            margin-top: 20px;
+        }
+        .catalog-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px;
+        }
+        .card {
+            width: 250px;
+            background-color: #ffffff;
+            border: 1px solid #ba68c8;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .card h2 {
+            color: #6a1b9a;
+            font-size: 18px;
+        }
+        .card p {
+            margin: 10px 0;
+            color: #4a148c;
+        }
+        .card .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4a148c;
+        }
+        .card:hover {
+            border-color: #6a1b9a;
+            cursor: pointer;
+        }
+        .buttons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-around;
+        }
+        .btn {
+            background-color: #7b1fa2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #4a148c;
+        }
+        .form-container {
+            background-color: #e1bee7;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        .form-container input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ba68c8;
+            border-radius: 5px;
+        }
+        .form-container input[type="file"] {
+            padding: 5px;
+        }
+        .form-container input[type="submit"] {
+            background-color: #7b1fa2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .form-container input[type="submit"]:hover {
+            background-color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Catálogo de Servicios y Productos</h1>
+
+    <!-- Formulario para agregar o editar -->
+    <div class="form-container">
+        <form id="serviceForm">
+            <h2>Añadir Servicio/Producto</h2>
+            <input type="hidden" id="index">
+            <label for="service">Nombre del Servicio o Producto:</label>
+            <input type="text" id="service" placeholder="Ej: Uñas en acrílico" required>
+
+            <label for="category">Categoría:</label>
+            <select id="category">
+                <option value="belleza">Belleza</option>
+                <option value="comida">Comida</option>
+            </select>
+
+            <label for="price">Precio:</label>
+            <input type="number" id="price" placeholder="Ej: 50" required>
+
+            <label for="description">Descripción:</label>
+            <input type="text" id="description" placeholder="Ej: Servicio con decoración" required>
+
+            <label for="image">Imagen:</label>
+            <input type="file" id="image" accept="image/*" required>
+
+            <input type="submit" value="Guardar Servicio/Producto">
+        </form>
+    </div>
+
+    <div class="catalog-container" id="catalog"></div>
+
+    <script>
+        const serviceForm = document.getElementById('serviceForm');
+        const catalog = document.getElementById('catalog');
+        let services = [];
+        function renderCatalog() {
+            catalog.innerHTML = '';
+            services.forEach((service, index) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+
+                card.innerHTML = `
+                    <img src="${service.image}" alt="Imagen de ${service.name}">
+                    <h2>${service.name}</h2>
+                    <p>Categoría: ${service.category}</p>
+                    <p class="price">$${service.price}</p>
+                    <p>${service.description}</p>
+                    <div class="buttons">
+                        <button class="btn" onclick="editService(${index})">Editar</button>
+                        <button class="btn" onclick="deleteService(${index})">Eliminar</button>
+                    </div>
+                `;
+                catalog.appendChild(card);
+            });
+        }
+
+        // Añadir o Editar servicio/producto
+        serviceForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const newService = {
+                name: document.getElementById('service').value,
+                category: document.getElementById('category').value,
+                price: document.getElementById('price').value,
+                description: document.getElementById('description').value,
+                image: URL.createObjectURL(document.getElementById('image').files[0]),
+            };
+
+            const index = document.getElementById('index').value;
+            if (index === "") {
+                services.push(newService);
+            } else {
+                services[index] = newService; // Editar el servicio existente
+            }
+
+            renderCatalog();
+            serviceForm.reset();
+            document.getElementById('index').value = ""; // Reiniciar el índice
+        });
+
+        // Eliminar servicio/producto
+        function deleteService(index) {
+            services.splice(index, 1);
+            renderCatalog();
+        }
+
+        // Editar servicio/producto
+        function editService(index) {
+            const service = services[index];
+            document.getElementById('service').value = service.name;
+            document.getElementById('category').value = service.category;
+            document.getElementById('price').value = service.price;
+            document.getElementById('description').value = service.description;
+            document.getElementById('index').value = index; // Guardar el índice para editar
+        }
+    </script>
+
+</body>
+</html>
